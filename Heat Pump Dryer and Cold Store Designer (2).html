@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Heat Pump Dryer and Cold Store Designer</title>
+<style>
+:root{--bg:#f3f6f4;--sf:#fff;--tx:#14231f;--mu:#5b6b66;--ln:#d5dfda;--cold:#1f6f9c;--hot:#c4501e;--ok:#217a4b;--wn:#a86a00;--er:#b3261e;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1815;--sf:#17231f;--tx:#e6efeb;--mu:#98aaa3;--ln:#2a3b35;--cold:#6cb8e6;--hot:#f08a57;--ok:#5cc58b;--wn:#e0a63a;--er:#f2766e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1815;--sf:#17231f;--tx:#e6efeb;--mu:#98aaa3;--ln:#2a3b35;--cold:#6cb8e6;--hot:#f08a57;--ok:#5cc58b;--wn:#e0a63a;--er:#f2766e;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 "Segoe UI",system-ui,Roboto,sans-serif}
+header{padding:20px 16px 8px;max-width:1280px;margin:auto}
+h1{font:600 26px/1.2 Georgia,"Times New Roman",serif;margin:0 0 4px}
+header p{margin:0;color:var(--mu);max-width:70ch}
+main{display:grid;grid-template-columns:minmax(280px,380px) 1fr;gap:16px;padding:12px 16px 40px;max-width:1280px;margin:auto}
+@media(max-width:860px){main{grid-template-columns:1fr}}
+fieldset{background:var(--sf);border:1px solid var(--ln);border-radius:8px;margin:0 0 12px;padding:10px 14px 12px}
+legend{font-weight:600;padding:0 6px;color:var(--cold)}
+fieldset.d legend{color:var(--hot)}
+.f{display:grid;grid-template-columns:1fr 92px;gap:8px;align-items:center;margin:6px 0}
+.f label{font-size:13.5px}.f small{color:var(--mu)}
+input,select{width:100%;font:inherit;padding:5px 7px;border:1px solid var(--ln);border-radius:5px;background:var(--bg);color:var(--tx)}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--cold);outline-offset:1px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:12px}
+.k{background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:10px 12px}
+.k b{display:block;font:600 26px/1.1 Georgia,serif}.k span{font-size:12.5px;color:var(--mu)}
+.k.h b{color:var(--hot)}.k.c b{color:var(--cold)}
+section{background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:12px 14px;margin-bottom:12px}
+h2{font:600 17px/1.3 Georgia,serif;margin:0 0 8px}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--ln);white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+th{color:var(--mu);font-weight:600}
+.chk{list-style:none;margin:0;padding:0}.chk li{padding:4px 0 4px 22px;position:relative;font-size:14px}
+.chk li:before{position:absolute;left:0;font-weight:700}
+.chk .ok:before{content:"✓";color:var(--ok)}.chk .wn:before{content:"!";color:var(--wn)}.chk .er:before{content:"✕";color:var(--er)}
+.bar{display:flex;gap:8px;margin:0 0 12px}
+button{font:inherit;padding:6px 12px;border:1px solid var(--ln);border-radius:6px;background:var(--sf);color:var(--tx);cursor:pointer}
+.note{color:var(--mu);font-size:12.5px}
+.ps{margin:0;padding-left:20px}.ps li{margin:0 0 8px}.svgw{overflow-x:auto;margin-bottom:10px}
+svg text{fill:var(--tx);font:12px "Segoe UI",system-ui,sans-serif}svg .s{fill:var(--mu);font-size:11px}
+.bx{fill:var(--bg);stroke:var(--mu);stroke-width:1.5}.bx.cl{stroke:var(--cold)}.bx.dr{stroke:var(--hot)}
+.hp,.lq,.cp{fill:none;stroke-width:2.5}.hp{stroke:var(--hot)}.cp{stroke:var(--cold)}.lq{stroke:var(--mu)}
+.po{display:none}
+@page{size:A4;margin:14mm}
+@media print{.bar,fieldset{display:none}main{display:block}}
+@media print{
+:root:root:root{--bg:#fff;--sf:#fff;--tx:#111;--mu:#444;--ln:#bbb;--cold:#1f6f9c;--hot:#c4501e;--ok:#217a4b;--wn:#a86a00;--er:#b3261e;color-scheme:light;padding:0}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{background:#fff;font-size:11px}header{padding:0 0 6px}
+.bar,fieldset{display:none!important}.po{display:block}
+main{display:block;padding:0}section{break-inside:avoid;margin-bottom:10px}.pb{break-before:page}
+.tw,.svgw{overflow:visible}svg{min-width:0!important;max-width:100%}
+.kpis{grid-template-columns:repeat(5,1fr)}th,td{white-space:normal}
+.po h1{font-size:20px}.po h2{margin-top:10px}.po table{margin-bottom:6px}.po th{width:16%}.po td{width:17%;font-weight:600}
+}
+</style>
+</head>
+<body>
+<header>
+<h1>Heat pump dryer and cold store designer</h1>
+<p>One compressor serves both loads: evaporator A cools the cold room, evaporator B dehumidifies the dryer air, and the condenser heats the drying air. Change any input and the whole system re-sizes.</p>
+</header>
+<div class="po" id="phd" style="max-width:1280px;margin:auto;padding:0 16px"></div>
+<main>
+<div id="inputs"></div>
+<div>
+<div class="bar"><button id="pr">Print or save as PDF</button><button id="rs">Reset to defaults</button><input id="pn" placeholder="Project name (printed on report)" style="width:auto;flex:1;min-width:140px"><input id="pb" placeholder="Prepared by" style="width:auto;flex:1;min-width:110px"></div>
+<div class="kpis" id="kpis"></div>
+<section><h2>Operating modes</h2><div class="tw" id="modes"></div></section>
+<section><h2>Cold room load</h2><div class="tw" id="cold"></div></section>
+<section><h2>Dryer heat and moisture balance</h2><div class="tw" id="dry"></div></section>
+<section><h2>Equipment schedule</h2><div class="tw" id="eq"></div></section>
+<section><h2>Design process</h2><ol class="ps" id="proc"></ol></section>
+<section class="pb"><h2>Layout drawings</h2><p class="note">Plan view is to scale from the calculated sizes; the cabinet and machine room are indicative. The schematic shows the refrigerant circuit with line sizes.</p><div class="svgw" id="plan"></div><div class="svgw" id="sch"></div></section>
+<section><h2>Daikin product selection</h2><div class="tw" id="dk"></div><ul class="chk" id="dkn"></ul></section>
+<section class="pb"><h2>Tentative costing</h2><div class="tw" id="cost"></div><p class="note" id="costn"></p></section>
+<section><h2>Design checks</h2><ul class="chk" id="chk"></ul>
+<p class="note">Screening-level estimates for concept design: refrigerant cycle uses a Carnot-fraction COP with R134a property fits. Confirm the final selection with the compressor and coil manufacturers’ software.</p></section>
+</div>
+</main>
+<script>
+const G=[
+["Cold storage","c",[
+["m","Product stored",1500,"kg",50],["tin","Product entry temperature",25,"°C",1],["tset","Room setpoint",4,"°C",0.5],
+["hpd","Pull-down time",12,"h",1],["resp","Respiration heat",40,"W/t",5],["cp","Product specific heat",3.9,"kJ/kg·K",0.1],
+["dens","Gross storage density",25,"kg/m³",1],["H","Room height",3,"m",0.1],["ins","PUF thickness",100,"mm",10],
+["k","Insulation conductivity",0.022,"W/m·K",0.001],["fan","Fans, lights, door (internal)",0.5,"kW",0.1],["sf","Safety factor",10,"%",1]]],
+["Dryer","d",[
+["pre","Vegetable preset","sel","",0],["b","Fresh load per batch",75,"kg",5],["wi","Initial moisture (wet basis)",90,"%",1],
+["wf","Final moisture (wet basis)",10,"%",1],["td","Drying air temperature",55,"°C",1],["hr","Batch time",10,"h",1],
+["eta","Dryer thermal efficiency",70,"%",1],["ld","Tray loading",6,"kg/m²",0.5],["dT","Air temperature rise",15,"K",1],["vel","Air velocity across trays",0.8,"m/s",0.1]]],
+["Heat pump and site","h",[
+["ta","Ambient temperature (design)",35,"°C",1],["TD","Cold room evaporator TD",6,"K",0.5],["teB","Dryer evaporator temperature",5,"°C",1],
+["tc","Condensing temperature",60,"°C",1],["ec","Carnot efficiency factor",60,"%",1],["sc","Subcooling",5,"K",1],["ta2","Trim condenser approach",10,"K",1]]],
+["Costing (INR)","c",[
+["tar","Electricity tariff",9,"INR/kWh",0.5],["dys","Operating days per year",300,"days",10],["rp","PUF panel rate",3200,"INR/m²",100],
+["pz","Daikin ZEAS unit allowance",900000,"INR",50000],["pc","Daikin EWYE-CZ HT allowance",1400000,"INR",50000],
+["cz","ZEAS cooling COP (assumed)",3,"",0.1],["cc","CZ-HT heating COP (assumed)",2.4,"",0.1],["ct","Contingency",15,"%",1],["gst","GST",18,"%",1]]]
+];
+const PRE={"Leafy (spinach, coriander)":[90,8,45],"Carrot":[88,8,60],"Onion":[86,6,55],"Tomato":[94,8,55],"Mixed vegetables":[90,10,55]};
+const D={};G.forEach(g=>g[2].forEach(r=>D[r[0]]=r[2]));
+const $=id=>document.getElementById(id);
+function build(){let h="";G.forEach(g=>{h+=`<fieldset class="${g[1]}"><legend>${g[0]}</legend>`;
+g[2].forEach(r=>{if(r[2]==="sel"){h+=`<div class="f"><label for="pre">${r[1]}</label><select id="pre"><option value="">Custom</option>${Object.keys(PRE).map(k=>`<option>${k}</option>`).join("")}</select></div>`}
+else h+=`<div class="f"><label for="${r[0]}">${r[1]} <small>${r[3]}</small></label><input id="${r[0]}" type="number" step="${r[4]}" value="${r[2]}"></div>`});h+="</fieldset>"});
+$("inputs").innerHTML=h;
+document.querySelectorAll("input").forEach(e=>e.addEventListener("input",calc));
+$("pre").addEventListener("change",e=>{const p=PRE[e.target.value];if(p){$("wi").value=p[0];$("wf").value=p[1];$("td").value=p[2]}calc()});
+}
+const f=(x,d=1)=>isFinite(x)?x.toFixed(d):"–";
+const row=(a,h)=>"<tr>"+a.map((c,i)=>(h?"<th":"<td")+(i?' class="n"':"")+">"+c+(h?"</th>":"</td>")).join("")+"</tr>";
+const tbl=(head,rows)=>"<table>"+row(head,1)+rows.map(r=>row(r)).join("")+"</table>";
+function calc(){
+const v={};Object.keys(D).forEach(k=>{if(k!=="pre")v[k]=parseFloat($(k).value)});
+const W=[];const C=(t,m)=>W.push([t,m]);
+// Cold room
+const V=v.m/v.dens,A=V/v.H,s=Math.sqrt(A),S=2*A+4*s*v.H,U=v.k/(v.ins/1000);
+const Qenv=U*S*Math.max(0,v.ta-v.tset)/1000,Qprod=Math.max(0,v.m*v.cp*(v.tin-v.tset)/(v.hpd*3600)),Qresp=v.m/1000*v.resp/1000;
+const sf=1+v.sf/100,Qpd=(Qprod+Qresp+Qenv+v.fan)*sf,Qhold=(Qresp+Qenv+v.fan)*sf;
+// Cycle (R134a fits)
+const P=T=>Math.exp(10.769-2648/(T+273.15)),hl=T=>200+1.3*T+0.0025*T*T,hv=T=>398.6+0.59*T,vv=T=>0.0689*Math.exp(-0.0355*T);
+const TeA=v.tset-v.TD,cop=(Te,Tc)=>Math.max(1.3,v.ec/100*(Tc+273.15)/(Tc-Te));
+const ev=(Te,Tc)=>Math.max(0.4,0.95-0.04*P(Tc)/P(Te)),qe=(Te,Tc)=>hv(Te)-hl(Tc-v.sc);
+const cA=cop(TeA,v.tc),cB=cop(v.teB,v.tc);
+// Dryer
+const water=v.b*(v.wi-v.wf)/100/(1-v.wf/100),lat=0.667;
+const Eth=water*lat/(v.eta/100)+v.b*3.8*Math.max(0,v.td-v.ta)/3600,Qd=Eth/v.hr,Qlat=water*lat/v.hr;
+// Heat pump sizing
+const Hc=Qpd/(1-1/cA),Hraw=Math.max(Qd,Hc),H=Math.ceil(Hraw*2)/2,gov=Qd>=Hc?"dryer heat demand":"cold room pull-down";
+const Qe=H*(1-1/cA),Wc=H/cA;
+const mr=Qe/qe(TeA,v.tc),Vs=mr*vv(TeA)/ev(TeA,v.tc)*3600;
+// Modes
+const toD=h=>Math.min(h,Qd),aux=h=>Math.max(0,Qd-h);
+const cp1=Math.min(Qpd,Qe),dry1=Qe-cp1,dry2=Qe-Qhold;
+const QeB=Math.min(Qe*(vv(TeA)/vv(v.teB))*(ev(v.teB,v.tc)/ev(TeA,v.tc))*(qe(v.teB,v.tc)/qe(TeA,v.tc)),Qe*2),WB=QeB/(cB-1),HB=QeB+WB;
+const cC=Math.min(Qpd,Qe),HC=cC*cA/(cA-1);
+const M=[["A1  Pull-down + drying",cp1,dry1,Wc,toD(H),H-toD(H),aux(H)],
+["A2  Holding + drying",Qhold,dry2,Wc,toD(H),H-toD(H),aux(H)],
+["B   Drying only",0,QeB,WB,toD(HB),HB-toD(HB),aux(HB)],
+["C   Cold room pull-down only",cC,0,cC/(cA-1),0,HC,0]];
+$("modes").innerHTML=tbl(["Mode","Cold room cooling kW","Dryer evap kW","Compressor kW","Heat to dryer kW","Trim condenser kW","Aux heater kW"],M.map(r=>[r[0],...r.slice(1).map(x=>f(x))]));
+// Airflow and trays
+const mair=Qd/(1.006*v.dT),Vair=mair/1.08*3600,Ad=Vair/3600/v.vel,Atray=v.b/v.ld,ntray=Math.ceil(Atray/0.6);
+const fanD=Vair/3600*400/0.5/1000,Wm=Wc*1.25;
+const ae=(q,dt)=>q/(0.0155*dt),Atrim=H/(0.02*Math.max(5,v.tc-(v.ta+v.ta2/2)-0)),Acd=Qd*1.1/(0.02*Math.max(5,v.tc-(v.td-v.dT/2)));
+const chg=0.55*H,Qevap_dry=Math.max(dry2,Qlat*1.2);
+const elec=Wm+0.05*Qpd+fanD+0.3,smer=water/(Eth/cA+fanD*v.hr);
+$("kpis").innerHTML=[["h","Heating capacity",f(H),"kW condenser"],["c","Cooling capacity",f(Qe),"kW evaporator"],["","Compressor input",f(Wc),"kW at design"],["","COP (heating)",f(cA,2),"Te "+f(TeA,0)+" °C, Tc "+f(v.tc,0)+" °C"],["","Water per batch",f(water,0),"kg, SMER ≈ "+f(smer,1)+" kg/kWh"]]
+.map(k=>`<div class="k ${k[0]}"><b>${k[2]}</b><span>${k[1]}, ${k[3]}</span></div>`).join("");
+$("cold").innerHTML=tbl(["Component","Pull-down kW","Holding kW"],[["Product cooling",f(Qprod,2),"0.00"],["Respiration",f(Qresp,2),f(Qresp,2)],["Walls, floor, roof (U "+f(U,2)+" W/m²K)",f(Qenv,2),f(Qenv,2)],["Fans, lights, door",f(v.fan,2),f(v.fan,2)],["Safety factor ("+f(v.sf,0)+"%)",f((Qpd-Qpd/sf),2),f((Qhold-Qhold/sf),2)],["Total",f(Qpd,2),f(Qhold,2)]])+`<p class="note">Room: ${f(V,0)} m³ gross, about ${f(A,0)} m² floor (${f(s,1)} × ${f(s,1)} m × ${f(v.H,1)} m), envelope ${f(S,0)} m².</p>`;
+$("dry").innerHTML=tbl(["Item","Value"],[["Dry product per batch",f(v.b-water,1)+" kg"],["Water removed",f(water,1)+" kg ("+f(water/v.hr,1)+" kg/h)"],["Thermal energy per batch",f(Eth,1)+" kWh"],["Average heat demand",f(Qd,2)+" kW"],["Moisture (latent) load on evaporator B",f(Qlat,2)+" kW"],["Air flow at ΔT "+f(v.dT,0)+" K",f(Vair,0)+" m³/h"],["Tray area / trays of 0.6 × 1.0 m",f(Atray,1)+" m² / "+ntray],["Duct cross-section at "+f(v.vel,1)+" m/s",f(Ad,2)+" m²"]]);
+$("eq").innerHTML=tbl(["Item","Size","Note"],[
+["Compressor","≈ "+f(Vs,0)+" m³/h swept, "+f(Wm,1)+" kW motor","Semi-hermetic or scroll, R134a, Tc "+f(v.tc,0)+" °C duty; VFD advised"],
+["Refrigerant flow",f(mr,3)+" kg/s","Charge ≈ "+f(chg,1)+" kg, receiver ≈ "+f(chg*1.8,0)+" L"],
+["Cold room evaporator A",f(Qpd,1)+" kW, "+f(ae(Qpd,v.TD),0)+" m² fin area","TD "+f(v.TD,0)+" K, EPR valve, EEV or TXV"],
+["Dryer evaporator B",f(Qevap_dry,1)+" kW, "+f(ae(Qevap_dry,15),0)+" m² fin area","Te "+f(v.teB,0)+" °C, condensate drain"],
+["Dryer condenser",f(Qd*1.1,1)+" kW, "+f(Acd,0)+" m² fin area","Sized 10% above average demand"],
+["Trim condenser",f(H,1)+" kW, "+f(Atrim,0)+" m² fin area","Fan-speed head-pressure control; covers cold-room-only mode"],
+["Auxiliary heater",f(Qd*0.25,1)+" kW","Preheat and low-load top-up"],
+["Dryer fan",f(fanD,2)+" kW, "+f(Vair,0)+" m³/h","VFD, 400 Pa assumed"],
+["Cold room panels",f(v.ins,0)+" mm PUF","Floor "+f(A,0)+" m²"],
+["Running electrical load",f(elec,1)+" kW","Compressor, fans and controls, no aux heater"]]);
+if(v.tset<v.tin===false)C("er","Product entry temperature is below the setpoint, so there is no pull-down load.");
+if(v.wf>=v.wi)C("er","Final moisture must be lower than initial moisture.");
+C(Hc>Qd*1.5||Qd>Hc*1.5?"wn":"ok","Heat pump size is set by the "+gov+" ("+f(Qd,1)+" kW dryer heat vs "+f(Hc,1)+" kW needed for cold room pull-down)."+(Hc>Qd*1.5?" The cold room dominates, so surplus heat goes to the trim condenser or a hot water tank.":Qd>Hc*1.5?" The dryer dominates, so the cold room has spare cooling in holding mode.":""));
+C(dry2>=Qlat*0.95?"ok":"wn","Holding mode: evaporator B has "+f(dry2,1)+" kW against "+f(Qlat,1)+" kW of moisture load."+(dry2<Qlat*0.95?" Lengthen the batch, reduce the load, or add compressor capacity.":""));
+C(cp1>=Qpd*0.98?"ok":"wn","Pull-down: the compressor "+(cp1>=Qpd*0.98?"covers":"cannot fully cover")+" the "+f(Qpd,1)+" kW cold room load.");
+const lift=v.tc-TeA;C(lift>65?"wn":"ok","Temperature lift is "+f(lift,0)+" K."+(lift>65?" Check the compressor envelope and use liquid injection.":""));
+C(v.tc>=v.td+8?"ok":"wn","Condensing temperature "+f(v.tc,0)+" °C vs drying air "+f(v.td,0)+" °C."+(v.tc<v.td+8?" Raise Tc to at least "+f(v.td+8,0)+" °C so the condenser can reach the air temperature.":""));
+C(v.tc<=63?"ok":"wn","R134a condensing pressure is about "+f(P(v.tc),1)+" bar abs"+(v.tc>63?"; above 63 °C consider R513A or a high-temperature compressor.":"."));
+C(v.tset>=2&&v.tset<=6?"ok":"wn","Setpoint "+f(v.tset,1)+" °C"+(v.tset>=2&&v.tset<=6?" is inside your 2 to 6 °C range.":" is outside your 2 to 6 °C range."));
+C(v.td<=60?"ok":"wn","Drying air at "+f(v.td,0)+" °C"+(v.td>60?" may damage heat-sensitive vegetables; most are dried at 45 to 60 °C.":" is within the usual vegetable range."));
+$("chk").innerHTML=W.map(w=>`<li class="${w[0]}">${w[1]}</li>`).join("");
+// Layout
+const rk=15,rows=Math.ceil(ntray/rk),dl=Math.max(2,rows*0.8+1.4);
+const sucD=Math.sqrt(4*mr*vv(TeA)/(Math.PI*8))*1000,disD=Math.sqrt(4*mr*0.013/(Math.PI*10))*1000,liqD=Math.sqrt(4*mr/1050/Math.PI)*1000;
+const mg=20,k=Math.min(38,740/(s+3+dl)),cw=s*k,mh=2.6*k,dh=2.2*k,PH=Math.max(cw,mh+0.9*k+20,dh)+90,PWd=mg*2+cw+3*k+dl*k+28,mx=mg+cw+14,dx=mx+3*k+14,py=40+0.8*k;
+let rk2="";for(let i=0;i<Math.min(rows,8);i++)rk2+=`<rect class="bx" x="${dx+0.8*k+i*0.8*k}" y="${40+0.6*k}" width="${0.6*k}" height="${k}"/>`;
+$("plan").innerHTML=`<svg viewBox="0 0 ${PWd} ${PH}" width="100%" style="min-width:600px" role="img" aria-label="Plan layout of cold room, machine room and dryer">
+<text x="${mg}" y="24" style="font-weight:600">Plan view</text>
+<rect class="bx cl" x="${mg}" y="40" width="${cw}" height="${cw}"/><rect class="bx cl" x="${mg+6}" y="46" width="${cw-12}" height="${0.3*k}"/>
+<text x="${mg+8}" y="${40+0.3*k+24}">Cold room ${f(v.tset,0)} °C</text><text class="s" x="${mg+8}" y="${40+0.3*k+40}">Evaporator A on rear wall</text><text class="s" x="${mg+8}" y="${40+cw-10}">Door and crate aisle on front wall</text>
+<text class="s" x="${mg}" y="${40+cw+16}">${f(s,1)} × ${f(s,1)} m, ${f(A,0)} m², ${f(v.ins,0)} mm PUF</text>
+<rect class="bx" x="${mx}" y="40" width="${3*k}" height="${mh}"/><text x="${mx+6}" y="58">Machine room</text>
+<rect class="bx" x="${mx+6}" y="66" width="${1.3*k}" height="${0.9*k}"/><text class="s" x="${mx+10}" y="${66+0.5*k}">Compressor</text>
+<rect class="bx" x="${mx+1.6*k}" y="66" width="${0.5*k}" height="${0.9*k}"/><text class="s" x="${mx+6}" y="${mh+28}">Receiver, panel, VFD</text>
+<rect class="bx dr" style="stroke-dasharray:5 3" x="${mx}" y="${40+mh+14}" width="${2.4*k}" height="${0.9*k}"/><text class="s" x="${mx+6}" y="${40+mh+14+0.5*k}">Trim condenser (outdoor)</text>
+<line class="cp" x1="${mx}" y1="${py}" x2="${mg+cw}" y2="${py}"/><line class="hp" x1="${mx+3*k}" y1="${py}" x2="${dx}" y2="${py}"/>
+<rect class="bx dr" x="${dx}" y="40" width="${dl*k}" height="${dh}"/><text x="${dx+6}" y="56">Dryer cabinet</text>${rk2}
+<circle cx="${dx+0.35*k}" cy="${40+dh/2}" r="${0.25*k}" class="bx dr"/><rect class="bx cl" x="${dx+dl*k-0.95*k}" y="${40+0.3*k}" width="${0.3*k}" height="${dh-0.6*k}"/><rect class="bx dr" x="${dx+dl*k-0.5*k}" y="${40+0.3*k}" width="${0.3*k}" height="${dh-0.6*k}"/>
+<text class="s" x="${dx}" y="${40+dh+16}">${f(dl,1)} × 2.2 m, ${ntray} trays in ${rows} rack${rows>1?"s":""} (fan left, evap B and condenser right)</text>
+<text class="s" x="${dx}" y="${40+dh+32}">Red: hot gas to dryer condenser. Blue: suction and liquid to evaporator A.</text></svg>`;
+const L=(x,y,t,c)=>`<text x="${x}" y="${y}" ${c?'class="s"':''}>${t}</text>`;
+$("sch").innerHTML=`<svg viewBox="0 0 860 350" width="100%" style="min-width:680px" role="img" aria-label="Refrigerant circuit schematic">
+<path class="hp" d="M130 170H160V85H200"/><path class="hp" d="M330 85H380"/><path class="hp" d="M500 85H540"/><path class="lq" d="M610 85H650V135H700"/><path class="lq" d="M650 135V245H700"/><path class="cp" d="M800 135H830V300H85V200"/><path class="cp" d="M800 245H830"/>
+<rect class="bx" x="40" y="140" width="90" height="60"/>${L(50,165,"Compressor")}${L(50,184,f(Wm,1)+" kW, "+f(Vs,0)+" m³/h",1)}
+<rect class="bx dr" x="200" y="60" width="130" height="50"/>${L(208,82,"Dryer condenser")}${L(208,100,f(Qd*1.1,1)+" kW",1)}
+<rect class="bx dr" x="380" y="60" width="120" height="50"/>${L(388,82,"Trim condenser")}${L(388,100,f(H,1)+" kW, fan control",1)}
+<rect class="bx" x="540" y="60" width="70" height="50"/>${L(548,82,"Receiver")}${L(548,100,f(chg*1.8,0)+" L",1)}
+<rect class="bx cl" x="700" y="110" width="100" height="50"/>${L(708,132,"Evap A, cold room")}${L(708,150,f(Qpd,1)+" kW, EPR",1)}
+<rect class="bx cl" x="700" y="220" width="100" height="50"/>${L(708,242,"Evap B, dryer")}${L(708,260,f(Qevap_dry,1)+" kW",1)}
+${L(655,125,"EEV/TXV",1)}${L(655,235,"EEV/TXV",1)}
+${L(150,70,"Discharge Ø"+f(disD,0)+" mm",1)}${L(560,40,"Liquid Ø"+f(liqD,0)+" mm",1)}${L(400,292,"Suction Ø"+f(sucD,0)+" mm (internal diameter)",1)}
+${L(40,325,"Dryer air loop: trays → evaporator B (dehumidify) → dryer condenser (reheat) → auxiliary heater → fan → trays",1)}</svg>`;
+// Daikin selection
+const ZM=[[12.5,5.10],[15.2,6.56],[19.8,8.76],[23.8,10.6],[26.5,12.0],[33.9,15.2],[37.9,17.0]];
+const zi=ZM.findIndex(q=>q[0]>=Qpd),z=ZM[zi>=0?zi:ZM.length-1],zr=Qpd/z[0],zh=Qhold/z[0];
+$("dk").innerHTML=tbl(["Role","Daikin product","Catalogue rating","Your duty","Result"],[
+["Cold room cooling","ZEAS condensing unit, LREQ-BY1 series",z[0]+" kW class at Te −10 °C, Tamb 32 °C, input "+z[1]+" kW",f(Qpd,1)+" kW pull-down, "+f(Qhold,1)+" kW holding",zi>=0?"Smallest class that covers the load ("+f(zr*100,0)+"% of nominal)":"Above the 37.9 kW top class: use two units"],
+["Dryer heat","EWYE-CZ HT air-to-water heat pump, 70 °C water","Size classes start at 19 to 25 kW",f(Qd,1)+" kW average",Qd<19?"Oversized about "+f(19/Qd,1)+"×; needs a water-to-air coil":"Class fits; needs a water-to-air coil"],
+["Shared heat and cooling","CO₂ ZEAS LREN 8 to 12 HP with water heat recovery","19.8 to 31.7 kW medium-temperature cooling",f(Qpd,1)+" kW cooling",Qpd>=19?"Possible; heat recovery connection is field supplied":"Too large for this duty"]]);
+const N=[];
+N.push(["ok","Route A, Daikin units only: one ZEAS LREQ-BY1 for the cold room and one EWYE-CZ HT with a hot-water coil in the dryer. The two machines are independent, so the cold room heat is not reused."]);
+N.push(["wn","Route B, integrated machine from this tool: one heat pump serves both loads and reuses the condenser heat. I found no Daikin catalogue unit that condenses at about "+f(v.tc,0)+" °C into a dryer air coil, so this route needs a high-temperature compressor from a compressor manufacturer and a custom or OEM-built skid."]);
+N.push([zh<0.25?"wn":"ok","At holding load the ZEAS unit would run at about "+f(zh*100,0)+"% of its nominal capacity"+(zh<0.25?"; expect frequent cycling, so consider a buffer, a larger cold room, or loading the unit with a second room.":".")]);
+N.push(["wn","Ratings are Daikin Europe nominal values (ZEAS at Te −10 °C, Tamb 32 °C). Your Te is "+f(TeA,0)+" °C and your site is "+f(v.ta,0)+" °C, so get final capacities from Daikin’s selection software, and confirm India availability and model codes with Daikin India."]);
+$("dkn").innerHTML=N.map(w=>`<li class="${w[0]}">${w[1]}</li>`).join("");
+// Design process
+const st=[["Define the duty",`${f(v.m,0)} kg stored at ${f(v.tset,0)} °C; ${f(v.b,0)} kg fresh per ${f(v.hr,0)} h batch dried at ${f(v.td,0)} °C; site ${f(v.ta,0)} °C.`],
+["Calculate the loads",`Cold room ${f(Qpd,1)} kW pull-down and ${f(Qhold,1)} kW holding. Dryer removes ${f(water,0)} kg of water at ${f(Qd,1)} kW average heat.`],
+["Choose the cycle",`Te ${f(TeA,0)} °C, Tc ${f(v.tc,0)} °C, lift ${f(lift,0)} K, heating COP ${f(cA,2)}. R134a, or R513A as a lower-GWP option.`],
+["Size the heat pump",`${f(H,1)} kW heating, ${f(Qe,1)} kW cooling, ${f(Wc,1)} kW input, set by the ${gov}.`],
+["Check every mode",`The auxiliary heater is needed in ${M.filter(r=>r[6]>0.05).length} of 4 modes; the trim condenser rejects up to ${f(Math.max(...M.map(r=>r[5])),1)} kW.`],
+["Select equipment",`Daikin route A: ZEAS LREQ-BY1 class ${z[0]} kW for the cold room, EWYE-CZ HT for dryer heat. Integrated route B needs a custom skid (see Daikin product selection).`],
+["Draw the layout",`Cold room ${f(s,1)} × ${f(s,1)} m, dryer cabinet ${f(dl,1)} × 2.2 m, lines Ø${f(disD,0)} / ${f(liqD,0)} / ${f(sucD,0)} mm (discharge, liquid, suction); round up to the next standard tube size.`],
+["Controls and commissioning",`Cold room thermostat has priority; trim condenser fan holds Tc; set high-pressure and discharge-temperature cutouts. Leak test, evacuate, charge about ${f(chg,1)} kg, run a pull-down test, then a dryer trial with a measured water load to confirm SMER.`]];
+$("proc").innerHTML=st.map(x=>`<li><b>${x[0]}.</b> ${x[1]}</li>`).join("");
+// Costing
+const inr=x=>{x=Math.round(x);let t=String(Math.abs(x));if(t.length>3){let a=t.slice(0,-3),b=t.slice(-3),g=[];while(a.length>2){g.unshift(a.slice(-2));a=a.slice(0,-2)}if(a)g.unshift(a);t=g.join(",")+","+b}return(x<0?"-":"")+t};
+const com=[["Cold room PUF panels ("+f(S,0)+" m²)",S*v.rp],["Insulated cold room door",55000],["Evaporator A coil and fans ("+f(Qpd,1)+" kW)",Qpd*35000],["Dryer cabinet, SS304, insulated",300000],["SS304 trays ("+ntray+" nos.)",ntray*2800],["Dryer fan, VFD, ducting",120000],["PLC, sensors, protection",250000],["Electrical panel and cabling",150000]];
+const ra=[["Daikin ZEAS LREQ-BY1, "+z[0]+" kW class (allowance)",v.pz],["Daikin EWYE-CZ HT (allowance)",v.pc],["Buffer tank, water coil, pump, piping",330000],["Refrigerant piping for ZEAS",120000]];
+const rb=[["High-temperature compressor, 5 HP class",240000],["Compressor VFD",85000],["Dryer condenser coil",110000],["Evaporator B coil",130000],["Trim condenser, "+f(H,1)+" kW",160000],["Receiver, valves, drier",150000],["Skid, piping, insulation",220000],["Auxiliary heater",80000]];
+const tot=it=>{const e=it.reduce((a,b)=>a+b[1],0),sub=e*1.18,t=sub*(1+v.ct/100);return{e,add:e*0.18,c:sub*v.ct/100,t,g:t*(1+v.gst/100)}};
+const CA=tot(com.concat(ra)),CB=tot(com.concat(rb));
+const ckw=Qpd*12+Qhold*12,eA=ckw/v.cz+Eth/v.cc,eB=Math.max(Eth/cA,ckw/(cA-1)),aA=eA*v.tar*v.dys,aB=eB*v.tar*v.dys;
+const cr=[...com.map(r=>[r[0],inr(r[1]),inr(r[1])]),...ra.map(r=>[r[0],inr(r[1]),"–"]),...rb.map(r=>[r[0],"–",inr(r[1])]),
+["Equipment subtotal",inr(CA.e),inr(CB.e)],["Installation 10%, freight 3%, engineering 5%",inr(CA.add),inr(CB.add)],["Contingency ("+v.ct+"%)",inr(CA.c),inr(CB.c)],
+["Total ex-GST",inr(CA.t),inr(CB.t)],["Total with GST ("+v.gst+"%)",inr(CA.g),inr(CB.g)],
+["Electricity per day (kWh)",f(eA,0),f(eB,0)],["Electricity per year",inr(aA),inr(aB)]];
+$("cost").innerHTML=tbl(["Item (INR)","Route A: Daikin units","Route B: integrated skid"],cr);
+const dc=CB.t-CA.t,sv=aA-aB;
+$("costn").textContent="Budgetary allowances, about ±30%, excluding transport and civil works; Daikin prices are placeholders to replace with quotations. "+(sv>0?"Route B saves about INR "+inr(sv)+" a year in electricity"+(dc>0?" for INR "+inr(dc)+" more capital (payback about "+f(dc/sv,1)+" years).":" and costs INR "+inr(-dc)+" less to build."):"Route A uses less electricity under these assumptions.")+" Electricity assumes one pull-down per day (12 h) plus 12 h holding and one dryer batch per day; fans and controls excluded. Use Print or save as PDF for the report.";
+}
+$("rs")||0;build();calc();
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function fillPrint(){const g=[];G.forEach(x=>x[2].forEach(r=>{if(r[2]==="sel")g.push([r[1],$("pre").value||"Custom"]);else g.push([r[1],$(r[0]).value+" "+r[3]])}));
+let t="<table><tbody>";for(let i=0;i<g.length;i+=3){t+="<tr>"+[0,1,2].map(j=>g[i+j]?`<th>${g[i+j][0]}</th><td>${g[i+j][1]}</td>`:"<th></th><td></td>").join("")+"</tr>"}t+="</tbody></table>";
+$("phd").innerHTML=`<h1>Heat pump dryer and cold store: design report</h1><p>${$("pn").value?"Project: <b>"+esc($("pn").value)+"</b>. ":""}${$("pb").value?"Prepared by "+esc($("pb").value)+". ":""}Date: ${new Date().toLocaleDateString("en-IN")}.</p><h2>Design inputs</h2>${t}<p class="note">Concept-stage estimates: sizes about ±15%, costs about ±30% (budgetary allowances, excluding transport and civil works). Replace Daikin and vendor allowances with quotations before ordering.</p>`}
+window.addEventListener("beforeprint",fillPrint);
+$("pr").onclick=()=>{fillPrint();window.print()};
+$("rs").onclick=()=>{Object.keys(D).forEach(k=>{if(k!=="pre")$(k).value=D[k]});$("pre").value="";calc()};
+</script>
+</body>
+</html>
